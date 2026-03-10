@@ -47,28 +47,37 @@ Write HomeScreen.tsx → then write styles → then write tests
 
 ```
 /app                        # Expo Router screens (file-based routing)
-  /(tabs)                   # Bottom tab screens (Home, Feed, Profile)
+  /(tabs)                   # Bottom tab screens (Home, Feed, Explore, Profile)
+  /(auth)                   # Auth screens (sign-in, sign-up)
   /onboarding               # Onboarding flow screens
   /reader                   # Bible chapter reader
+  /user/[id]                # Other user's profile screen
+  /card/[id]                # Card detail / comments thread
 /src
   /screens                  # Screen components (parallel development)
   /components               # Shared UI components
     /cards                  # PassageCard, DevotionalCard, SongCard, PrayerCard
+    /feed                   # SharedCardItem, ReactionBar, CommentThread, RepostButton
+    /social                 # FollowButton, UserAvatar, UserListItem, ShareModal
     /common                 # Shared cross-screen components
     /forms                  # Form input components
     /ui                     # Buttons, inputs, modals, skeletons
-  /navigation               # Navigation setup and navigators
   /services                 # API and business logic (parallel)
-  /store                    # Zustand stores
+  /store                    # Zustand stores (authStore, feedStore, boardStore, socialStore)
   /hooks                    # Custom React hooks
   /lib
     /supabase.ts            # Supabase client singleton
     /api                    # Typed wrappers around Supabase + edge function calls
+      /auth.ts              # Sign in, sign up, sign out
+      /social.ts            # Follows, blocks, mutes
+      /feed.ts              # Shared cards, reactions, comments, reposts
+      /board.ts             # Card impressions, feedback, saved items
+      /passages.ts          # Bible chunk queries
     /ai                     # Devotional generation, embedding utilities
     /music                  # Spotify + Apple Music provider abstraction
   /utils                    # Utility functions
   /types                    # Shared TypeScript types and interfaces
-  /constants                # Lane definitions, card type enums, theme tokens
+  /constants                # Lane definitions, card type enums, reaction types, theme tokens
   /styles                   # Platform-specific style overrides
   /assets                   # Images, fonts, icons
 /__tests__
@@ -227,18 +236,57 @@ Avoid political content entirely.
 
 ---
 
-## 12. Privacy & Age Safety *(Non-negotiable)*
+## 12. Social & Feed Rules
+
+### Follow model
+- **Instagram-style**: all follows require approval (request -> accept/reject).
+- **Public profiles** (adults only, opt-in): anyone can follow without approval.
+- **Private profiles** (default for all minors, option for adults): follow requests must be approved.
+- Minors (under 18) **cannot** set their profile to public. This is enforced server-side via RLS.
+
+### Feed content
+- MVP feed content is **card shares only** — a user shares a card from their personal board with an optional reflection/thought (max ~280 chars).
+- **No freeform text-only posts** in MVP. All feed content must originate from a board card.
+- This constraint keeps the feed high-quality and grounded in AI-curated content.
+
+### Card sharing flow
+- Cards are shared via a **share modal** accessible from any card on the user's board.
+- The share modal allows the user to write a reflection/thought before posting.
+- Shared cards appear in the feeds of the user's followers.
+
+### Interactions
+- **Reactions**: fixed emoji set (pray, heart, fire, amen, etc.). One reaction per user per card.
+- **Comments**: threaded (one level of nesting). Comments are text-only, no media attachments in MVP.
+- **Repost**: share another user's shared card to your followers, optionally with your own reflection.
+- All interactions are stored server-side and protected by RLS.
+
+### Moderation
+- **Report**: available on all shared cards, comments, and user profiles.
+- **Block**: hides all content from blocked user and prevents follows in both directions.
+- **Mute**: hides a user's content from your feed without unfollowing.
+- Content with N+ reports is **auto-hidden** pending manual review.
+- All moderation actions are **logged and auditable**.
+
+### API wrappers
+- All social API calls go through `/src/lib/api/social.ts` (follows, blocks, mutes) and `/src/lib/api/feed.ts` (shared cards, reactions, comments, reposts).
+- Never call Supabase social/feed tables directly from a component.
+
+---
+
+## 13. Privacy & Age Safety *(Non-negotiable)*
 
 - Collect `date_of_birth` at signup (not raw age). Store in `users` table.
 - Any user under 18 must have `profile_visibility = private` and cannot change it until they turn 18.
-- Do not expose under-18 users in public search results or the social feed.
+- Minors cannot set their profile to public. This is **enforced server-side** (not just client-side).
+- Do not expose under-18 users in public search results, Explore tab, or suggested users.
+- Minors' shared cards are **only visible to their approved followers** — never in public/trending feeds.
 - The **crisis resource link** ("Need more support?") must appear on all cards tagged with lanes: `anxiety_peace`, `grief_comfort`, `loneliness_hope`, `anger_patience`. This is a **safety requirement**, not optional UI.
 - No PII is logged to console or included in error reports sent to external services.
 - Follow **COPPA** guidelines for under-13 handling; include an age gate that blocks signup for users under 13.
 
 ---
 
-## 13. Security Patterns
+## 14. Security Patterns
 
 ```ts
 mobile_security: {
@@ -261,7 +309,7 @@ mobile_security: {
 
 ---
 
-## 14. Performance Optimization
+## 15. Performance Optimization
 
 ```ts
 mobile_performance: {
@@ -287,7 +335,7 @@ mobile_performance: {
 
 ---
 
-## 15. Offline Support
+## 16. Offline Support
 
 - Use `@tanstack/react-query` with a persistent cache adapter for offline-first card data.
 - Pre-fetch and cache the next 15 cards when the device is on WiFi and the app is foregrounded.
@@ -296,7 +344,7 @@ mobile_performance: {
 
 ---
 
-## 16. Error Handling
+## 17. Error Handling
 
 - Never swallow errors silently. Every `catch` block must re-throw, log, or surface feedback to the user.
 - User-facing error messages must be human-readable and actionable. Never show raw error objects or stack traces.
@@ -305,7 +353,7 @@ mobile_performance: {
 
 ---
 
-## 17. Testing Strategy
+## 18. Testing Strategy
 
 Run all test types in parallel:
 
@@ -327,7 +375,7 @@ Run all test types in parallel:
 
 ---
 
-## 18. Monitoring & Analytics
+## 19. Monitoring & Analytics
 
 ```ts
 mobile_monitoring: {
@@ -343,7 +391,7 @@ mobile_monitoring: {
 
 ---
 
-## 19. CI/CD & Build Pipeline
+## 20. CI/CD & Build Pipeline
 
 ```yaml
 # Run build stages in parallel
@@ -371,7 +419,7 @@ environments:
 
 ---
 
-## 20. Git & PR Workflow
+## 21. Git & PR Workflow
 
 - Branch naming: `feature/`, `fix/`, `chore/`, `milestone-N/` prefixes.
 - Commit messages follow Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`.
@@ -380,7 +428,7 @@ environments:
 
 ---
 
-## 21. Agent-Specific Instructions
+## 22. Agent-Specific Instructions
 
 When an AI coding agent is working on this codebase:
 
@@ -393,4 +441,6 @@ When an AI coding agent is working on this codebase:
 - **Ask before refactoring.** If existing code needs significant restructuring, flag it rather than silently rewriting it.
 - **Theological content is sensitive.** If generating or modifying any devotional prompt template, flag it for human review before merging.
 - **Privacy rules are non-negotiable.** Never write code that bypasses the age gate, exposes minor profiles publicly, or omits crisis resource links on relevant cards.
+- **Social safety is enforced server-side.** Never rely on client-side checks alone for follow permissions, profile visibility, or minor restrictions. RLS policies are the source of truth.
+- **Feed content must originate from a board card.** Do not build freeform text posting in MVP.
 - **When in doubt about scope, do less and ask.**
