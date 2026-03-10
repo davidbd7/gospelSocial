@@ -1,0 +1,103 @@
+import type { Lane, SwipeItem } from '@/src/types/onboarding';
+
+export const LANES: Lane[] = [
+  { id: 'anxiety_peace', name: 'Anxiety & Peace', description: 'Finding calm in the storm', emoji: '\u{1F54A}' },
+  { id: 'identity_worth', name: 'Identity & Worth', description: 'Knowing who you are in Christ', emoji: '\u{1F451}' },
+  { id: 'purpose_calling', name: 'Purpose & Calling', description: 'Discovering God\'s plan for you', emoji: '\u{1F3AF}' },
+  { id: 'relationships_dating', name: 'Relationships & Dating', description: 'Navigating love and connection', emoji: '\u{1F495}' },
+  { id: 'friendship_belonging', name: 'Friendship & Belonging', description: 'Finding your people', emoji: '\u{1F91D}' },
+  { id: 'temptation_self_control', name: 'Temptation & Self-control', description: 'Standing firm in faith', emoji: '\u{1F6E1}' },
+  { id: 'forgiveness_healing', name: 'Forgiveness & Healing', description: 'Letting go and moving forward', emoji: '\u{1FA79}' },
+  { id: 'doubt_faith', name: 'Doubt & Faith', description: 'Wrestling with questions', emoji: '\u{1F4A1}' },
+  { id: 'loneliness_hope', name: 'Loneliness & Hope', description: 'You are never alone', emoji: '\u{1F31F}' },
+  { id: 'anger_patience', name: 'Anger & Patience', description: 'Finding peace in frustration', emoji: '\u{1F525}' },
+  { id: 'grief_comfort', name: 'Grief & Comfort', description: 'Walking through loss', emoji: '\u{1F49C}' },
+  { id: 'prayer_hearing_god', name: 'Prayer & Hearing God', description: 'Growing your prayer life', emoji: '\u{1F64F}' },
+];
+
+export const SWIPE_ITEMS: Record<string, SwipeItem[]> = {
+  anxiety_peace: [
+    { id: 'ap1', laneId: 'anxiety_peace', text: 'I often feel overwhelmed by things I can\'t control.' },
+    { id: 'ap2', laneId: 'anxiety_peace', text: 'I wish I could stop worrying about the future.' },
+    { id: 'ap3', laneId: 'anxiety_peace', text: 'I find it hard to be still and trust God\'s timing.' },
+    { id: 'ap4', laneId: 'anxiety_peace', text: 'Sleep is difficult because my mind won\'t stop racing.' },
+    { id: 'ap5', laneId: 'anxiety_peace', text: 'I want to feel God\'s peace but don\'t know how.' },
+  ],
+  identity_worth: [
+    { id: 'iw1', laneId: 'identity_worth', text: 'I struggle to see myself the way God sees me.' },
+    { id: 'iw2', laneId: 'identity_worth', text: 'Comparison steals my joy more than I\'d like to admit.' },
+    { id: 'iw3', laneId: 'identity_worth', text: 'I sometimes feel like I\'m not enough.' },
+    { id: 'iw4', laneId: 'identity_worth', text: 'I want to find my identity in Christ, not in people\'s opinions.' },
+    { id: 'iw5', laneId: 'identity_worth', text: 'I need to be reminded that I am fearfully and wonderfully made.' },
+  ],
+  purpose_calling: [
+    { id: 'pc1', laneId: 'purpose_calling', text: 'I feel like I\'m supposed to do something bigger but don\'t know what.' },
+    { id: 'pc2', laneId: 'purpose_calling', text: 'I want to use my gifts to serve God but feel stuck.' },
+    { id: 'pc3', laneId: 'purpose_calling', text: 'I\'m at a crossroads and need direction.' },
+    { id: 'pc4', laneId: 'purpose_calling', text: 'I wonder if my daily work matters to God.' },
+    { id: 'pc5', laneId: 'purpose_calling', text: 'I want to hear God\'s voice about my next steps.' },
+  ],
+  relationships_dating: [
+    { id: 'rd1', laneId: 'relationships_dating', text: 'I want to honor God in my relationships.' },
+    { id: 'rd2', laneId: 'relationships_dating', text: 'I struggle with setting healthy boundaries.' },
+    { id: 'rd3', laneId: 'relationships_dating', text: 'I wonder what God\'s plan is for my love life.' },
+    { id: 'rd4', laneId: 'relationships_dating', text: 'Past relationships have left wounds I\'m still healing from.' },
+    { id: 'rd5', laneId: 'relationships_dating', text: 'I want to be patient and wait on God\'s timing.' },
+  ],
+  friendship_belonging: [
+    { id: 'fb1', laneId: 'friendship_belonging', text: 'I find it hard to make deep, authentic friendships.' },
+    { id: 'fb2', laneId: 'friendship_belonging', text: 'I feel like I don\'t fit in at church sometimes.' },
+    { id: 'fb3', laneId: 'friendship_belonging', text: 'I want a community that really knows me.' },
+    { id: 'fb4', laneId: 'friendship_belonging', text: 'I\'ve been hurt by friends and it\'s hard to trust again.' },
+    { id: 'fb5', laneId: 'friendship_belonging', text: 'I want to be a better friend to the people in my life.' },
+  ],
+  temptation_self_control: [
+    { id: 'ts1', laneId: 'temptation_self_control', text: 'I keep falling into the same patterns and feel stuck.' },
+    { id: 'ts2', laneId: 'temptation_self_control', text: 'I want to resist temptation but feel too weak on my own.' },
+    { id: 'ts3', laneId: 'temptation_self_control', text: 'I need accountability but I\'m afraid to be vulnerable.' },
+    { id: 'ts4', laneId: 'temptation_self_control', text: 'I want to build habits that keep me close to God.' },
+    { id: 'ts5', laneId: 'temptation_self_control', text: 'The world\'s standards clash with what I believe.' },
+  ],
+  forgiveness_healing: [
+    { id: 'fh1', laneId: 'forgiveness_healing', text: 'I\'m holding onto something I know I need to let go of.' },
+    { id: 'fh2', laneId: 'forgiveness_healing', text: 'Forgiving someone feels impossible right now.' },
+    { id: 'fh3', laneId: 'forgiveness_healing', text: 'I need to forgive myself but don\'t know how.' },
+    { id: 'fh4', laneId: 'forgiveness_healing', text: 'I want God to heal the broken parts of my story.' },
+    { id: 'fh5', laneId: 'forgiveness_healing', text: 'I believe God can restore what was lost.' },
+  ],
+  doubt_faith: [
+    { id: 'df1', laneId: 'doubt_faith', text: 'I have questions about my faith that feel scary to ask.' },
+    { id: 'df2', laneId: 'doubt_faith', text: 'I want to believe but sometimes I struggle with doubt.' },
+    { id: 'df3', laneId: 'doubt_faith', text: 'I wish I could feel God\'s presence more clearly.' },
+    { id: 'df4', laneId: 'doubt_faith', text: 'I\'m deconstructing parts of what I was taught growing up.' },
+    { id: 'df5', laneId: 'doubt_faith', text: 'I want a faith that\'s truly mine, not just inherited.' },
+  ],
+  loneliness_hope: [
+    { id: 'lh1', laneId: 'loneliness_hope', text: 'I feel alone even when I\'m surrounded by people.' },
+    { id: 'lh2', laneId: 'loneliness_hope', text: 'I need hope that things will get better.' },
+    { id: 'lh3', laneId: 'loneliness_hope', text: 'I wish someone truly understood what I\'m going through.' },
+    { id: 'lh4', laneId: 'loneliness_hope', text: 'I want to believe God is with me in the lonely moments.' },
+    { id: 'lh5', laneId: 'loneliness_hope', text: 'I\'m waiting for a season to change and it\'s hard.' },
+  ],
+  anger_patience: [
+    { id: 'anp1', laneId: 'anger_patience', text: 'I get angry at situations that feel unfair.' },
+    { id: 'anp2', laneId: 'anger_patience', text: 'I struggle with patience more than I show on the outside.' },
+    { id: 'anp3', laneId: 'anger_patience', text: 'I want to respond with grace instead of frustration.' },
+    { id: 'anp4', laneId: 'anger_patience', text: 'I sometimes feel angry at God and don\'t know if that\'s okay.' },
+    { id: 'anp5', laneId: 'anger_patience', text: 'I need help letting go of things that trigger me.' },
+  ],
+  grief_comfort: [
+    { id: 'gc1', laneId: 'grief_comfort', text: 'I\'ve lost someone and the pain is still fresh.' },
+    { id: 'gc2', laneId: 'grief_comfort', text: 'I need comfort that only God can give.' },
+    { id: 'gc3', laneId: 'grief_comfort', text: 'I\'m grieving something that isn\'t a death but still hurts.' },
+    { id: 'gc4', laneId: 'grief_comfort', text: 'I want to know it\'s okay to not be okay right now.' },
+    { id: 'gc5', laneId: 'grief_comfort', text: 'I believe God is close to the brokenhearted.' },
+  ],
+  prayer_hearing_god: [
+    { id: 'ph1', laneId: 'prayer_hearing_god', text: 'I want to pray more but don\'t know where to start.' },
+    { id: 'ph2', laneId: 'prayer_hearing_god', text: 'I feel like my prayers hit the ceiling.' },
+    { id: 'ph3', laneId: 'prayer_hearing_god', text: 'I want to hear God\'s voice but I\'m not sure how.' },
+    { id: 'ph4', laneId: 'prayer_hearing_god', text: 'I want prayer to feel less like a routine and more like a relationship.' },
+    { id: 'ph5', laneId: 'prayer_hearing_god', text: 'I believe God listens, even when I can\'t find the words.' },
+  ],
+};
